@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 shape-rendering=%27crispEdges%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%232a2140%27/%3E%3Crect x=%273%27 y=%275%27 width=%2710%27 height=%278%27 fill=%27%239a99a8%27/%3E%3Crect x=%273%27 y=%273%27 width=%272%27 height=%272%27 fill=%27%239a99a8%27/%3E%3Crect x=%2711%27 y=%273%27 width=%272%27 height=%272%27 fill=%27%239a99a8%27/%3E%3Crect x=%275%27 y=%277%27 width=%272%27 height=%272%27 fill=%27%23ffc83d%27/%3E%3Crect x=%279%27 y=%277%27 width=%272%27 height=%272%27 fill=%27%23ffc83d%27/%3E%3C/svg%3E">
+<title>César Hernández Rocha</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="César Hernández Rocha: full-stack engineer and technical leader. Portfolio hosted by Tizne, the grey cat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion-leaning work: a personal site for recruiters, playful but precise
+   IDEA a small pixel-art game world hosted by Tizne, César's grey cat
+   PICTURE a live canvas room at dusk: Tizne on the desk, code on the monitor, bass, turtle, city window
+   COLOUR white / night plum ground, plum #2a2140 bands, red #ff004d accent, sky blue #29adff, yellow #ffd23f
+   TYPE Pixelify Sans display + Figtree text
+   LAYOUT laptop: title row with facts at right, full-bleed scene beneath; phone: title, scene, then sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15111f);--ink:light-dark(#1f1830,#f1ecfa);--soft:light-dark(#5b5270,#b8afcc);--line:light-dark(#e3dcef,#2f2843);--panel:light-dark(#f6f2fc,#1d1829);--plum:#2a2140;--plum2:#3a2d5a;--red:#ff004d;--blue:#29adff;--yel:#ffd23f;--grn:#00b863;--px:4px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.pix{font-family:"Pixelify Sans",Figtree,monospace;font-weight:700;letter-spacing:-.01em;line-height:1.05}
+h1{font-size:clamp(38px,6vw,64px);margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin:0 0 .3em}
+h3{font-size:22px;margin:0}
+p{margin:0 0 .8em}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:19px;color:var(--soft);max-width:60ch}
+.dark{background:var(--plum);color:#f1ecfa}
+.dark .lede{color:#c9bfe0}
+/* pixel-notched box */
+.pb{border:0;box-shadow:0 calc(-1*var(--px)) 0 0 var(--c,var(--ink)),0 var(--px) 0 0 var(--c,var(--ink)),calc(-1*var(--px)) 0 0 0 var(--c,var(--ink)),var(--px) 0 0 0 var(--c,var(--ink))}
+.btn{--c:var(--ink);display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:8px 18px;margin:4px;background:var(--bg);color:var(--ink);font:700 18px "Pixelify Sans",Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn.hot{background:var(--red);color:#fff;--c:#1f1830}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:6px}
+/* hero */
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end;padding-bottom:28px}
+.top .role{font-size:21px;font-weight:600;margin:.5em 0 .4em}
+.facts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.facts li{display:flex;gap:14px;align-items:baseline;border-bottom:2px dashed var(--line);padding-bottom:8px}
+.facts b{flex:none;font:700 28px "Pixelify Sans",sans-serif;white-space:nowrap;color:var(--red)}
+.scene{position:relative;height:clamp(290px,44vw,500px);background:#2a2140}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;cursor:pointer}
+.bubble{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#1f1830;--c:#1f1830;font:700 16px "Pixelify Sans",sans-serif;padding:8px 12px;white-space:nowrap;cursor:pointer}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-14px;width:8px;height:10px;background:#1f1830}
+/* career map */
+.mapnav{display:flex;gap:8px;justify-content:space-between;align-items:end;flex-wrap:wrap;margin-bottom:20px}
+.levels{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 6px 28px;scrollbar-color:#ff004d #3a2d5a}
+.lvl{flex:0 0 min(330px,82vw);scroll-snap-align:start;display:flex;flex-direction:column}
+.lvl .card{background:#3a2d5a;--c:#120d1d;padding:18px 18px 14px;flex:1}
+.lvl .yr{font:700 30px "Pixelify Sans",sans-serif;color:var(--yel);white-space:nowrap}
+.lvl .co{font:700 24px "Pixelify Sans",sans-serif;margin-top:6px}
+.lvl .ro{color:#c9bfe0;font-size:15px;margin-bottom:10px}
+.lvl ul{margin:0;padding-left:18px;font-size:15px;line-height:1.5}
+.lvl li{margin-bottom:6px}
+.lvl .plat{height:22px;margin-top:10px;background:repeating-linear-gradient(90deg,#ab5236 0 22px,#7a3a26 22px 24px),#ab5236;box-shadow:inset 0 4px 0 #ffa300,inset 0 -4px 0 #5a2a1c}
+.lvl.now .card{background:#4a2252}
+.flag{display:inline-block;background:var(--red);color:#fff;font:700 14px "Pixelify Sans",sans-serif;padding:2px 8px;margin-left:8px;vertical-align:middle}
+/* projects */
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.dash{background:#0e0b16;color:#f1ecfa;--c:#2a2140;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.lights{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.lights i{height:14px;background:#2a2433}
+.spd{font:700 clamp(54px,8vw,88px)/1 "Pixelify Sans",sans-serif;font-variant-numeric:tabular-nums}
+.unit{color:#9d93b5;font-size:14px}
+.gear{font:700 46px/1 "Pixelify Sans",sans-serif;color:var(--yel)}
+.track{position:relative;grid-column:1/-1;height:140px}
+.track canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.laps{display:grid;gap:4px;font-variant-numeric:tabular-nums;font-size:15px}
+.laps span{display:flex;justify-content:space-between;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{background:var(--panel);border:2px solid var(--line);padding:2px 10px;font-size:14px;font-weight:600}
+.arch{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:500 15px "Pixelify Sans",sans-serif;margin:14px 0}
+.arch span{background:var(--panel);border:2px solid var(--ink);padding:4px 10px}
+.arch em{font-style:normal;color:var(--red)}
+.soon{font-size:15px;color:var(--soft)}
+/* quest log */
+.quest{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.log a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;background:var(--panel);--c:var(--line);text-decoration:none}
+.log a:hover{--c:var(--red)}
+.st{font:700 13px "Pixelify Sans",sans-serif;padding:3px 8px;white-space:nowrap;color:#fff}
+.st.m{background:#7b3fe4}.st.o{background:#0a8a4a}
+.log .t{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.log .n{color:var(--soft);font-size:14px;white-space:nowrap}
+.tally{display:flex;gap:28px;margin:18px 0}
+.tally b{display:block;font:700 52px/1 "Pixelify Sans",sans-serif}
+/* abilities */
+.sheet{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.abil{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.abil li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:16px 0;border-top:2px solid var(--line)}
+.abil canvas{width:48px;height:48px;image-rendering:pixelated}
+.abil h3{font-size:21px;margin-bottom:4px}
+.abil p{margin:0;color:var(--soft);font-size:16px}
+.inv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:sticky;top:20px}
+.inv div{aspect-ratio:1;background:var(--panel);--c:var(--line);display:grid;place-items:center;text-align:center;font:700 15px/1.1 "Pixelify Sans",sans-serif;padding:4px}
+.inv div small{display:block;font:500 11px Figtree,sans-serif;color:var(--soft);margin-top:4px}
+.invh{grid-column:1/-1;font:700 22px "Pixelify Sans",sans-serif;margin:0}
+/* off hours */
+.off{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.off div{border-left:6px solid var(--c2);padding-left:16px}
+.off h3{margin-bottom:6px}
+/* footer */
+.foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+.foot canvas{width:264px;height:156px;image-rendering:pixelated}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.mail{font-size:18px;margin-top:10px;overflow-wrap:anywhere}
+/* chat */
+.launch{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;width:72px;height:72px;background:#2a2140;--c:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.launch canvas{width:54px;height:30px;image-rendering:pixelated}
+.chat{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:21;width:min(380px,calc(100vw - 32px));height:min(540px,calc(100svh - 130px));background:var(--bg);--c:var(--ink);display:flex;flex-direction:column}
+.chat header{display:flex;gap:12px;align-items:center;padding:10px 14px;background:#2a2140;color:#fff}
+.chat header canvas{width:44px;height:24px;image-rendering:pixelated}
+.chat header b{font:700 19px "Pixelify Sans",sans-serif;display:block}
+.chat header small{color:#c9bfe0}
+.chat header button{margin-left:auto;background:none;border:0;color:#fff;font:700 24px "Pixelify Sans",sans-serif;cursor:pointer;width:44px;height:44px}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:9px 12px;font-size:15px;line-height:1.45}
+.m.bot{background:var(--panel);--c:var(--line);align-self:flex-start;margin-left:4px}
+.m.me{background:var(--red);color:#fff;--c:#c2003b;align-self:flex-end;margin-right:4px}
+.m a{font-weight:700}
+.typing{letter-spacing:3px}
+.sugg{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
+.sugg button{font:600 13px Figtree,sans-serif;background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:5px 10px;cursor:pointer;min-height:34px}
+.sugg button:hover{border-color:var(--red)}
+.chat form{display:flex;gap:8px;padding:10px 14px 14px;border-top:2px solid var(--line)}
+.chat input{flex:1;font:16px Figtree,sans-serif;padding:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0}
+.chat form button{font:700 16px "Pixelify Sans",sans-serif;background:var(--ink);color:var(--bg);border:0;padding:0 16px;cursor:pointer}
+@media(max-width:820px){.top,.proj,.quest,.sheet,.foot{grid-template-columns:minmax(0,1fr)}.inv{position:static}.off{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.inv{grid-template-columns:repeat(4,minmax(0,1fr))}.log a{grid-template-columns:auto minmax(0,1fr)}.log .n{grid-column:2}.foot canvas{width:198px;height:117px}.bubble .long{display:none}}
+@media(prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+</style>
+
+</head>
+<body>
+<header class="band wrap top" id="top">
+  <div>
+    <h1>César Hernández Rocha</h1>
+    <p class="role">Full-stack engineer and technical leader, looking for Staff, Principal or Lead roles</p>
+    <p class="lede">I build things from zero: a software studio, a company's whole engineering function, platforms that replace third-party ones. TypeScript end to end, AWS and Azure, infrastructure as code.</p>
+    <div>
+      <button class="btn hot pb" type="button" data-open-chat>Ask Tizne about me</button>
+      <a class="btn pb" href="#work">See the work</a>
+    </div>
+  </div>
+  <ul class="facts">
+    <li><b>8+ yrs</b><span>shipping production software, remote since day one</span></li>
+    <li><b>3×</b><span>built from scratch: studio co-founder, first tech hire, open-source dashboard</span></li>
+    <li><b>Now</b><span>engineering at WME; before that Fender, Dell, Fintonic</span></li>
+  </ul>
+</header>
+
+<section class="scene" aria-label="Pixel-art room: Tizne the grey cat sits on César's desk at dusk">
+  <canvas id="room"></canvas>
+  <button class="bubble pb" id="bubble" type="button" data-open-chat>Meow. Ask me<span class="long"> about my human</span></button>
+</section>
+
+<section class="band dark" id="career">
+  <div class="wrap">
+    <div class="mapnav">
+      <div>
+        <h2>Career map</h2>
+        <p class="lede">Eight stages from junior dev to running engineering. Scroll sideways or use the arrows.</p>
+      </div>
+      <div><button class="btn pb" type="button" id="prev" aria-label="Previous stage">◀</button><button class="btn pb" type="button" id="next" aria-label="Next stage">▶</button></div>
+    </div>
+    <div class="levels" id="levels" tabindex="0"></div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap proj">
+    <div>
+      <h2>simracing-hub</h2>
+      <p class="lede">An open-source, self-hosted telemetry dashboard for sim racers. Games stream UDP packets; the hub parses them, stores every lap and shows it live.</p>
+      <div class="arch" aria-label="Architecture"><span>Forza · EA WRC · F1</span><em>UDP ▶</em><span>Node ingest</span><em>▶</em><span>TimescaleDB</span><em>▶ WS/REST ▶</em><span>Angular dashboard</span></div>
+      <div class="chips"><span class="chip">Nx monorepo</span><span class="chip">Fastify</span><span class="chip">Argon2 auth</span><span class="chip">Angular</span><span class="chip">TimescaleDB</span><span class="chip">CI on GitHub Actions</span><span class="chip">Self-hosted homelab</span></div>
+      <p>Designed as a real product, not a weekend demo: pluggable per-game parsers, time-series storage built for lap analysis, and a deploy story that runs on a home server.</p>
+      <p class="soon">Repository going public soon.</p>
+    </div>
+    <div class="dash pb" aria-label="Animated telemetry preview">
+      <div class="lights" id="lights"></div>
+      <div><div class="spd" id="spd">0</div><div class="unit">km/h</div></div>
+      <div style="text-align:right"><div class="gear" id="gear">N</div><div class="unit">gear</div></div>
+      <div class="track"><canvas id="track"></canvas></div>
+      <div class="laps" style="grid-column:1/-1" id="laps"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="oss" style="background:var(--panel)">
+  <div class="wrap quest">
+    <div>
+      <h2>Open-source quest log</h2>
+      <p class="lede">Contributions to <a href="https://github.com/abhigyanpatwari/GitNexus">GitNexus</a>, an open-source code-intelligence engine that indexes repositories into a knowledge graph AI agents can query.</p>
+      <div class="tally"><div><b style="color:#7b3fe4">3</b>merged</div><div><b style="color:#0a8a4a">3</b>in review</div></div>
+      <p>Resolver correctness, portable indexes, taint-analysis hardening, CI and docs: the unglamorous work that keeps a fast-moving project healthy.</p>
+      <a class="btn pb" href="https://github.com/ensaladacesar">More on GitHub</a>
+    </div>
+    <ul class="log" id="log"></ul>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap sheet">
+    <div>
+      <h2>Character sheet</h2>
+      <p class="lede">What I bring to a Staff, Principal or Lead seat, each with where I did it.</p>
+      <ul class="abil" id="abil"></ul>
+    </div>
+    <div class="inv" id="inv"><p class="invh">Inventory</p></div>
+  </div>
+</section>
+
+<section class="band dark" id="off">
+  <div class="wrap">
+    <h2>Side quests</h2>
+    <div class="off">
+      <div style="--c2:#ff004d"><h3>Bass guitar</h3><p>I compose on bass, mostly math rock and jazz. Odd time signatures are basically distributed systems for your hands.</p></div>
+      <div style="--c2:#00b863"><h3>Turtle care</h3><p>Patient, long-lived, low-maintenance if you set things up right. Good model for infrastructure too.</p></div>
+      <div style="--c2:#ffd23f"><h3>Street animal rescue</h3><p>Which is how Tizne ended up running this website.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap foot">
+    <div>
+      <h2>Let's build something from zero</h2>
+      <p class="lede">Open to Staff, Principal and Lead roles, remote from Puebla, Mexico (Central time). Spanish native, English fluent.</p>
+      <p class="mail">cesarhrocha96@gmail.com</p>
+      <div class="links"><a class="btn hot pb" href="mailto:cesarhrocha96@gmail.com">Email me</a><a class="btn pb" href="https://github.com/ensaladacesar">GitHub</a></div>
+    </div>
+    <canvas id="sleep" width="44" height="26" aria-label="Tizne sleeping"></canvas>
+  </div>
+</footer>
+
+<button class="launch pb" type="button" id="launch" aria-label="Chat with Tizne" data-open-chat><canvas id="ava1" width="18" height="10"></canvas></button>
+<div class="chat pb" id="chat" hidden role="dialog" aria-label="Chat with Tizne">
+  <header><canvas id="ava2" width="18" height="10"></canvas><div><b>Tizne</b><small>César's cat · usually purring</small></div><button type="button" id="close" aria-label="Close chat">✕</button></header>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="sugg" id="sugg"></div>
+  <form id="form"><input id="q" autocomplete="off" placeholder="Ask about César's work…" aria-label="Your question"><button type="submit">Send</button></form>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- data ---------- */
+const career=[
+ {y:'2017–18',co:'Opalo Studio',ro:'Junior full-stack engineer',b:['Built a property sales and rentals platform with design and the tech lead','Worked on a custom ERP for Rassini Frenos in Node.js and Angular']},
+ {y:'2018–19',co:'XY Asociados',ro:'Webmaster',b:['Built the official website for the municipality of San Andrés Cholula','Shipped a public transparency portal on React and Node.js Lambdas','Custom WordPress e-commerce with logistics plugins']},
+ {y:'2019–22',co:'Hexbird',ro:'Co-founder, lead full-stack engineer',b:['Co-founded and ran a software studio, owning projects from idea to delivery','Set up CI/CD, monitoring and analytics for clients','Mentored 3 junior developers']},
+ {y:'2020–21',co:'Fintonic',ro:'Full-stack engineer',b:['Built the loan-processing funnel in Next.js and Node.js','Factory-pattern integrations so new loan providers onboard fast','Real-time offer ranking by provider rules']},
+ {y:'2021–24',co:'Dell',ro:'Full-stack engineer',b:['Core components for a cross-framework UI library on Web Components and Lit','Rolled it out across React and Angular apps','Jenkins CI/CD, Azure container registries, Cosmos DB search API']},
+ {y:'2022–23',co:'EasyPorts',ro:'Head of Technology',b:['First tech hire: built engineering from zero, architecture, tooling and hiring','AWS platform with cost control and least-privilege IAM','Hired and mentored the first team; coached leadership on trade-offs']},
+ {y:'2024–26',co:'Fender',ro:'Senior software engineer',b:['Migrated a legacy PHP admin platform to Angular with Nx','Refactored the TypeScript Lambda API and the Fender.com cart state','Built Claude skills for automated code review and scaffolding']},
+ {y:'2026–now',co:'WME',ro:'Software engineer',b:['Platform and build infrastructure for an internal agency platform','Service scaffolding, container builds, CI/CD and gRPC health checks','Search indexing pipelines'],now:1}
+];
+const prs=[
+ {s:'m',n:4383,t:'fix(resolution): mark interface-dispatch self-loops'},
+ {s:'m',n:4193,t:'ci: pin macOS runners to macos-26'},
+ {s:'m',n:4253,t:'docs(skills): prefer .agents over .claude in README guidance'},
+ {s:'o',n:4375,t:'feat(cli): add export-index and import-index for portable indexes'},
+ {s:'o',n:4424,t:'fix(taint): harden barrier follow-ups from review'},
+ {s:'o',n:4189,t:'docs(skills): document MCP resources, provenance and CLI side effects'}
+];
+const abil=[
+ {h:'Build from zero',p:'Co-founded Hexbird; first technology hire at EasyPorts, where I set the architecture, tooling and hiring bar.',i:'star'},
+ {h:'Own the platform',p:'Moved companies off third-party platforms onto systems they control, more than once.',i:'key'},
+ {h:'Land big migrations',p:'PHP to Angular and Nx at Fender, with framework upgrades that cut tech debt instead of adding it.',i:'arrow'},
+ {h:'Shared systems',p:'A cross-framework Web Components library at Dell, adopted by React and Angular teams.',i:'grid'},
+ {h:'Grow people',p:'Hired and mentored EasyPorts\' first engineers; mentored juniors at Hexbird; translated tech trade-offs for non-technical leadership.',i:'heart'},
+ {h:'AI-assisted engineering',p:'Custom Claude skills for code review and scaffolding at Fender; agent-friendly docs in open source.',i:'spark'}
+];
+const inv=[['TS','TypeScript'],['Node','Node.js'],['NG','Angular'],['React','Next.js'],['AWS','Lambda · IAM'],['Azure','Cosmos · ACR'],['TF','Terraform'],['Docker','K8s'],['PG','Postgres'],['GQL','GraphQL'],['CI/CD','Actions'],['Nx','Monorepos']];
+
+/* ---------- render lists ---------- */
+$('#levels').innerHTML=career.map(c=>`<article class="lvl${c.now?' now':''}"><div class="card pb"><div class="yr">${c.y}${c.now?'<span class="flag">You are here</span>':''}</div><div class="co">${c.co}</div><div class="ro">${c.ro}</div><ul>${c.b.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="plat"></div></article>`).join('');
+$('#log').innerHTML=prs.map(p=>`<li><a class="pb" href="https://github.com/abhigyanpatwari/GitNexus/pull/${p.n}"><span class="st ${p.s}">${p.s=='m'?'Merged':'In review'}</span><span class="t">${p.t}</span><span class="n">#${p.n}</span></a></li>`).join('');
+$('#abil').innerHTML=abil.map(a=>`<li><canvas width="12" height="12" data-i="${a.i}"></canvas><div><h3>${a.h}</h3><p>${a.p}</p></div></li>`).join('');
+$('#inv').insertAdjacentHTML('beforeend',inv.map(x=>`<div class="pb">${x[0]}<small>${x[1]}</small></div>`).join(''));
+const lv=$('#levels');
+const step=d=>{const w=lv.querySelector('.lvl').offsetWidth+22;lv.scrollBy({left:d*w,behavior:RM?'auto':'smooth'})};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+lv.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){step(1);e.preventDefault()}if(e.key=='ArrowLeft'){step(-1);e.preventDefault()}});
+
+/* ---------- Tizne sprite ---------- */
+const CAT=["..o.......o...",".ogo.....ogo..",".ongooooogno..",".ogggggggggo..",".ogeegggeego..",".ogepgggepgo..",".olgggngggllo",".ollgggggllo..","..oglllllgo...",".ogggglllgggo.","oggggglllggggo","oggggglllggggo","ogggggllgggggo","oggggggggggggo","oggggggggggggo","oggggggggggggo",".olllggggglllo","..oooooooooo.."];
+const BLINK=[".ogggggggggo",".ogoogggoogo"];
+const PAL={o:'#1a1424',g:'#9a99a8',d:'#8a899a',l:'#b9b8c6',e:'#ffc83d',p:'#1a1424',n:'#ff8fb3',w:'#fff'};
+const TAIL=[[[14,15],[15,14],[16,13],[16,12],[16,11],[15,10]],[[14,15],[15,15],[16,14],[17,13],[17,12],[17,11]]];
+function drawCat(x,ox,oy,blink,tail,rows,S){S=S||1;
+ const R=CAT.slice(0,rows||18);
+ R.forEach((r,y)=>{let row=r;if(blink&&y==4)row=BLINK[0];if(blink&&y==5)row=BLINK[1];
+  for(let i=0;i<row.length;i++){const c=row[i];if(c=='.')continue;x.fillStyle=PAL[c];x.fillRect(ox+i*S,oy+y*S,S,S)}});
+ if(tail!=null&&!rows){const t=TAIL[tail];t.forEach((p,k)=>{x.fillStyle=PAL.g;x.fillRect(ox+p[0]*S,oy+p[1]*S,S,S);x.fillStyle=PAL.o;x.fillRect(ox+(p[0]+1)*S,oy+(p[1]+1)*S,S,S)})}
+}
+['#ava1','#ava2'].forEach(s=>{const c=$(s),x=c.getContext('2d');drawCat(x,0,0,false,null,10)});
+
+/* ---------- room scene ---------- */
+const cv=$('#room'),cx=cv.getContext('2d'),H=100;let W=180,catPos={x:0,y:0},t0=performance.now();
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let stars=[],bld=[];
+function layout(){
+ const r=cv.getBoundingClientRect();W=Math.max(120,Math.round(H*r.width/r.height));cv.width=W;cv.height=H;
+ seed=7;stars=[...Array(30)].map(()=>[rnd(),rnd()*.5,rnd()]);bld=[];let bx=0;while(bx<1){const w=.06+rnd()*.1,h=.15+rnd()*.3;bld.push([bx,w,h,[...Array(8)].map(()=>rnd())]);bx+=w}
+}
+function geo(){
+ const ww=Math.round(Math.min(W*.4,90)),wx=Math.round(W*.06),dx=Math.round(Math.max(W*.5,wx+ww+(W>170?22:6))),dw=W-dx-4;
+ return {wx,wy:12,ww,wh:50,dx,dw,dy:72};
+}
+function sky(g,tt){
+ const {wx,wy,ww,wh}=g,cols=['#1d2b53','#3b2a5e','#7e2553','#c2456f','#ff77a8','#ffa36b'];
+ for(let y=0;y<wh;y++){const f=y/wh*cols.length,i=Math.floor(f),fr=f-i;for(let x=0;x<ww;x++){const d=((x+y)%2==0)&&fr>.5&&i<cols.length-1;cx.fillStyle=cols[d?i+1:i];cx.fillRect(wx+x,wy+y,1,1)}}
+ stars.forEach(s=>{if(Math.sin(tt/600+s[2]*20)>-.3){cx.fillStyle='#fff1e8';cx.fillRect(wx+Math.floor(s[0]*ww),wy+Math.floor(s[1]*wh*.6),1,1)}});
+ cx.fillStyle='#fff1e8';const mx=wx+ww-14,my=wy+7;for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++)if(x*x+y*y<=17&&!((x+2)*(x+2)+(y-1)*(y-1)<=10))cx.fillRect(mx+x,my+y,1,1);
+ bld.forEach(b=>{const bx=wx+Math.floor(b[0]*ww),bw=Math.ceil(b[1]*ww),bh=Math.floor(b[2]*wh),by=wy+wh-bh;cx.fillStyle='#120f1f';cx.fillRect(bx,by,Math.min(bw,wx+ww-bx),bh);
+  for(let k=0;k<8;k++){const lx=bx+1+(k%3)*2,ly=by+2+Math.floor(k/3)*3;if(lx<wx+ww-1&&lx<bx+bw-1&&b[3][k]>.45){cx.fillStyle=(b[3][k]>.93&&Math.sin(tt/900+k)>.6)?'#3a3050':'#ffd23f';cx.fillRect(lx,ly,1,1)}}});
+ cx.fillStyle='#c2c3c7';cx.fillRect(wx-2,wy-2,ww+4,2);cx.fillRect(wx-2,wy+wh,ww+4,3);cx.fillRect(wx-2,wy,2,wh);cx.fillRect(wx+ww,wy,2,wh);cx.fillRect(wx+Math.floor(ww/2),wy,1,wh);cx.fillRect(wx,wy+Math.floor(wh*.45),ww,1);
+ cx.fillStyle='#8a8b95';cx.fillRect(wx-2,wy+wh+3,ww+4,1);
+}
+const CODE=[[2,10,'#ff77a8'],[4,14,'#29adff'],[4,8,'#ffd23f'],[6,12,'#c6e85a'],[4,6,'#29adff'],[2,4,'#ff77a8'],[2,9,'#ff77a8'],[4,16,'#c6e85a'],[6,7,'#ffd23f'],[4,11,'#29adff'],[2,3,'#ff77a8']];
+function draw(tt){
+ const g=geo();
+ cx.fillStyle='#2a2140';cx.fillRect(0,0,W,H);
+ cx.fillStyle='#32284c';for(let y=4;y<80;y+=6)for(let x=(y%12?0:3);x<W;x+=6)cx.fillRect(x,y,1,1);
+ sky(g,tt);
+ cx.fillStyle='#5a3527';cx.fillRect(0,80,W,20);cx.fillStyle='#6b4030';for(let y=82;y<H;y+=5)cx.fillRect(0,y,W,1);cx.fillStyle='#4a2b20';for(let y=80,k=0;y<H;y+=5,k++)for(let x=(k*13)%29;x<W;x+=29)cx.fillRect(x,y,1,5);
+ cx.fillStyle='#3d2a5c';cx.fillRect(0,79,W,2);
+ // rug
+ cx.fillStyle='#7e2553';cx.fillRect(g.wx+4,90,Math.min(g.ww,60),5);cx.fillStyle='#ff77a8';for(let x=g.wx+6;x<g.wx+2+Math.min(g.ww,60);x+=4)cx.fillRect(x,92,2,1);
+ // bass
+ if(g.dx-(g.wx+g.ww)>=16){const bx=g.wx+g.ww+Math.floor((g.dx-g.wx-g.ww)/2)-3;cx.fillStyle='#2b1d14';cx.fillRect(bx+3,30,2,4);cx.fillStyle='#c2c3c7';cx.fillRect(bx+2,31,1,1);cx.fillRect(bx+5,32,1,1);cx.fillStyle='#8a5a33';cx.fillRect(bx+3,34,2,30);
+  cx.fillStyle='#ff004d';cx.fillRect(bx,62,8,8);cx.fillRect(bx-1,68,10,9);cx.fillRect(bx+1,61,2,2);cx.fillStyle='#b8003a';cx.fillRect(bx-1,75,10,2);cx.fillStyle='#1a1424';cx.fillRect(bx+2,66,4,2);cx.fillStyle='#fff1e8';cx.fillRect(bx+3,72,2,1);cx.fillStyle='#120d1d';cx.fillRect(bx-2,78,12,1)}
+ // desk
+ const {dx,dw,dy}=g;cx.fillStyle='#ab5236';cx.fillRect(dx,dy,dw,4);cx.fillStyle='#e0844f';cx.fillRect(dx,dy,dw,1);cx.fillStyle='#7a3a26';cx.fillRect(dx+2,dy+4,2,H-dy-4-15);cx.fillRect(dx+dw-4,dy+4,2,H-dy-4-15);cx.fillRect(dx,dy+4,dw,1);
+ cx.fillStyle='#120d1d';cx.fillRect(dx,H-15,dw,1);
+ // monitor
+ const mw=Math.min(40,Math.max(26,dw-26)),mx=dx+3,my=dy-26;cx.fillStyle='#1a1424';cx.fillRect(mx,my,mw,22);cx.fillStyle='#0d1a3a';cx.fillRect(mx+2,my+2,mw-4,18);
+ const off=Math.floor(tt/500);for(let i=0;i<8;i++){const L=CODE[(i+off)%CODE.length];cx.fillStyle=L[2];cx.fillRect(mx+3+L[0],my+3+i*2,Math.min(L[1],mw-8-L[0]),1)}
+ if(Math.floor(tt/450)%2){const L=CODE[(7+off)%CODE.length];cx.fillStyle='#fff';cx.fillRect(mx+4+L[0]+Math.min(L[1],mw-8-L[0]),my+17,1,1)}
+ cx.fillStyle='#1a1424';cx.fillRect(mx+mw/2-2,my+22,4,3);cx.fillRect(mx+mw/2-5,dy-1,10,1);
+ cx.fillStyle='#29adff';cx.fillRect(mx+mw-4,my+20,1,1);
+ // lamp glow + mug
+ const ux=mx+mw+2;if(ux+48<dx+dw){cx.fillStyle='#ffd23f';cx.fillRect(ux,dy-5,4,5);cx.fillRect(ux+4,dy-4,1,2);cx.fillStyle='#ff004d';cx.fillRect(ux,dy-3,4,1);
+  cx.fillStyle='#d3d2de';const sp=Math.floor(tt/300)%3;cx.fillRect(ux+1+(sp%2),dy-7-sp,1,1);cx.fillRect(ux+2-(sp%2),dy-9-sp,1,1)}
+ // cat
+ const CS=dw>=60?2:1,cw=18*CS,cxp=Math.max(dx+2,Math.min(dx+dw-cw,mx+mw+(ux+48<dx+dw?7:1)));catPos={x:cxp,y:dy-cw,s:cw};
+ const blink=(tt%4200)<160,tail=Math.floor(tt/650)%2;drawCat(cx,cxp,dy-cw,blink,RM?0:tail,0,CS);
+ // turtle
+ const span=Math.max(40,dx-6),tx=RM?12:Math.floor((tt/220)%(span+20))-12,ty=86;const st=Math.floor(tt/400)%2;
+ cx.fillStyle='#8fb04a';cx.fillRect(tx+9,ty+1,3,2);cx.fillRect(tx+1+st,ty+4,2,1);cx.fillRect(tx+6-st,ty+4,2,1);cx.fillStyle='#1a1424';cx.fillRect(tx+11,ty+1,1,1);
+ cx.fillStyle='#008751';cx.fillRect(tx+1,ty+1,8,3);cx.fillRect(tx+2,ty,6,1);cx.fillStyle='#00e436';cx.fillRect(tx+3,ty+1,1,1);cx.fillRect(tx+6,ty+1,1,1);cx.fillRect(tx+4,ty+2,2,1);
+ placeBubble();
+}
+const bub=$('#bubble');
+function placeBubble(){const r=cv.getBoundingClientRect();if(!r.width)return;const x=(catPos.x+catPos.s/2-2)/W*r.width,y=(catPos.y-2)/H*r.height;const bw=bub.offsetWidth/2;bub.style.left=Math.max(bw+8,Math.min(r.width-bw-8,x))+'px';bub.style.top=y+'px'}
+const ro=new ResizeObserver(()=>{layout();draw(Math.max(0,performance.now()-t0))});ro.observe(cv);
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;if(x>=catPos.x-2&&x<=catPos.x+catPos.s+2&&y>=catPos.y-2&&y<=catPos.y+catPos.s+2)openChat()});
+
+/* ---------- sim dashboard ---------- */
+const lights=$('#lights');lights.innerHTML='<i></i>'.repeat(12);const LI=[...lights.children];
+const tc=$('#track'),tx2=tc.getContext('2d');const laps=[['Lap 7','1:42.318'],['Lap 8','1:41.906'],['Best','1:41.906'],['Δ live','−0.214']];
+$('#laps').innerHTML=laps.map(l=>`<span><b>${l[0]}</b><span style="color:${l[0]=='Δ live'?'#00e436':'inherit'}">${l[1]}</span></span>`).join('');
+function trackPt(u,w,h){const a=u*Math.PI*2;return [w/2+Math.cos(a)*(w*.42)+Math.cos(a*3)*w*.04,h/2+Math.sin(a)*(h*.36)+Math.sin(a*2)*h*.06]}
+function drawTrack(u){const r=tc.getBoundingClientRect(),w=Math.max(60,Math.round(r.width/4)),h=Math.max(20,Math.round(r.height/4));if(tc.width!=w){tc.width=w;tc.height=h}
+ tx2.clearRect(0,0,w,h);for(let i=0;i<400;i++){const p=trackPt(i/400,w,h);tx2.fillStyle='#3a2d5a';tx2.fillRect(Math.round(p[0]),Math.round(p[1]),2,2)}
+ for(let k=0;k<12;k++){const p=trackPt((u-k*.004+1)%1,w,h);tx2.fillStyle=k?'rgba(255,0,77,'+(1-k/12)*.6+')':'#ff004d';tx2.fillRect(Math.round(p[0])-(k?0:1),Math.round(p[1])-(k?0:1),k?2:3,k?2:3)}}
+function dash(tt){const u=(tt/16000)%1,s=Math.round(150+110*Math.sin(u*Math.PI*6)*Math.sin(u*Math.PI*2+.6)**2+40*Math.sin(u*Math.PI*14));const rpm=(s%55)/55;
+ $('#spd').textContent=Math.max(62,s);$('#gear').textContent=Math.min(7,Math.max(2,Math.floor(s/38)));
+ LI.forEach((l,i)=>{l.style.background=i/12<rpm?(i<5?'#00e436':i<9?'#ffd23f':'#ff004d'):'#2a2433'});drawTrack(u)}
+
+/* ---------- ability icons + sleeping cat ---------- */
+const ICON={star:["....rr....","....rr....","...rrrr...","rrrrrrrrrr",".rrrrrrrr.","..rrrrrr..","..rr..rr..",".rr....rr."],key:["..yyy.....",".y...y....",".y...yyyyy",".y...y.y.y","..yyy.....","..........","..........",".........."],arrow:["....b.....","....bb....","bbbbbbb...","bbbbbbbb..","bbbbbbb...","....bb....","....b.....",".........."],grid:["gg.gg.gg..","gg.gg.gg..","..........","gg.gg.gg..","gg.gg.gg..","..........","gg.gg.gg..","gg.gg.gg.."],heart:[".rr..rr...","rrrrrrrr..","rrrrrrrr..","rrrrrrrr..",".rrrrrr...","..rrrr....","...rr.....",".........."],spark:["....y.....","....y.....","..y.y.y...","...yyy....","yyyyyyyyy.","...yyy....","..y.y.y...","....y....."]};
+const IC={r:'#ff004d',y:'#ffb400',b:'#29adff',g:'#00b863'};
+document.querySelectorAll('[data-i]').forEach(c=>{const x=c.getContext('2d');ICON[c.dataset.i].forEach((r,y)=>{for(let i=0;i<r.length;i++)if(r[i]!='.'){x.fillStyle=IC[r[i]];x.fillRect(i+1,y+2,1,1)}})});
+const sc=$('#sleep'),sx=sc.getContext('2d');
+const LOAF=["...o.....o............","..ogo...ogo...........",".oggooooggo...........",".ogggggggggoooooooo...",".ogoogggoogggggggggo..",".olgggngggggggggggggo.","oggggggggggggggggggggo",".ooggggggggggggggggggo","..oooooooooooooooooo.."];
+function sleep(tt){sx.clearRect(0,0,44,26);const b=Math.floor(tt/900)%2;LOAF.forEach((r,y)=>{for(let i=0;i<r.length;i++){const c=r[i];if(c!='.'){sx.fillStyle=PAL[c];sx.fillRect(16+i,16+y-(b&&y>2&&y<7&&i>11?1:0),1,1)}}});
+ sx.fillStyle=getComputedStyle(document.body).color;const z=Math.floor(tt/700)%3;for(let k=0;k<=z;k++){const zx=8+k*5,zy=11-k*4;sx.fillRect(zx,zy,3,1);sx.fillRect(zx+1,zy+1,1,1);sx.fillRect(zx,zy+2,3,1)}}
+
+/* ---------- loop ---------- */
+let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+function loop(now){const tt=Math.max(0,now-t0);if(vis)draw(tt);dash(tt);sleep(tt);if(!RM)requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+/* ---------- chat ---------- */
+const KB=[
+ {k:['hi','hello','hey','hola','sup'],a:"Mrrp, hi! I'm Tizne, César's grey cat and the head of HR around here. Ask me about his experience, projects, stack or how to reach him."},
+ {k:['who is','summary','experience','background','resume','career','experiencia','quien'],a:"My human is a full-stack engineer and technical leader with 8+ years in production. He co-founded a software studio, was Head of Technology at EasyPorts, and has worked at Fintonic, Dell, Fender and now WME. He's happiest building something from zero."},
+ {k:['now','current','wme','today','job','trabajo','actual'],a:"He's been at WME since 2026, doing platform work: service scaffolding, container builds, CI/CD, gRPC health checks and search indexing. He's now looking for a Staff, Principal or Lead seat."},
+ {k:['fender'],a:"At Fender (2024 to 2026) he migrated a legacy PHP admin platform to Angular with Nx, refactored the TypeScript Lambda API and the Fender.com cart state, and built Claude skills for automated code review and scaffolding."},
+ {k:['dell','web component','lit','ui library'],a:"At Dell (2021 to 2024) he built core components of a cross-framework UI library with Web Components and Lit, rolled it into React and Angular apps, and worked on Jenkins pipelines, Azure registries and a Cosmos DB search API."},
+ {k:['easyports','head','first hire','from zero','scratch'],a:"At EasyPorts he was the first tech hire and built engineering from nothing: AWS architecture with cost control and least-privilege IAM, GitHub Actions CI/CD, a factory-per-provider integration design, and the first team, which he hired and mentored."},
+ {k:['hexbird','founder','studio','startup','own company'],a:"He co-founded Hexbird, a small software studio, and owned projects from a client's first idea to delivery. He also mentored three junior devs there. That's where he learned to care about the whole thing, not just the code."},
+ {k:['fintonic','loan','fintech'],a:"At Fintonic he built a loan-processing funnel in Next.js and Node.js, with factory-pattern integrations so new loan providers could onboard quickly."},
+ {k:['lead','leader','manage','mentor','team','hire','hiring','staff','principal','liderazgo','why'],a:"Why Staff, Principal or Lead? He has set architecture from a blank page, hired and mentored teams, explained trade-offs to non-technical execs, and led migrations at enterprise scale. He thinks in systems and in people. Also he always refills my bowl on time."},
+ {k:['stack','tech','skill','language','typescript','node','angular','react','next','tecnologia'],a:"His main stack: TypeScript and Node.js on the back end, Angular, React and Next.js on the front, PostgreSQL and MongoDB, GraphQL and REST. He likes Nx monorepos and testing with Jest."},
+ {k:['aws','azure','cloud','terraform','docker','kubernetes','k8s','infra','devops','ci'],a:"Cloud and infra: AWS (Lambda, AppSync, DynamoDB, Cognito, IAM) and Azure (Cosmos DB, container registries), Terraform for infrastructure as code, Docker and Kubernetes, CI/CD on GitHub Actions and Jenkins."},
+ {k:['sim','racing','simracing','telemetry','dashboard','forza','f1','wrc'],a:"simracing-hub is his open-source sim racing telemetry dashboard: games send UDP, a Node ingest service parses Forza, EA WRC and F1 packets into TimescaleDB, and an Angular dashboard shows it live over WebSockets. It's an Nx monorepo that runs on his home server. Public repo coming soon."},
+ {k:['open source','opensource','oss','gitnexus','github','contribution','pr','pull'],a:"He contributes to GitNexus, an open-source code-intelligence engine. Three PRs are merged (resolver self-loops, CI runners, docs) and three are in review, including portable export and import of indexes. The list is in the quest log above."},
+ {k:['ai','claude','llm','agent','cursor','ia'],a:"He uses AI as a power tool, not a crutch: custom Claude skills for code review and scaffolding at Fender, and agent-facing docs in open source. I'm keyword-powered myself. Very traditional cat."},
+ {k:['where','location','remote','timezone','time zone','mexico','puebla','relocat','ubicacion'],a:"He works remotely from Puebla, Mexico, on Central time, which overlaps nicely with US teams. He's been fully remote his whole career."},
+ {k:['english','spanish','idioma','speak'],a:"He's a native Spanish speaker and fluent in English. I speak fluent meow."},
+ {k:['contact','email','reach','hire him','linkedin','talk','contacto','correo'],a:"Email him at cesarhrocha96@gmail.com or find him on GitHub as <a href=\"https://github.com/ensaladacesar\">ensaladacesar</a>. Tell him Tizne sent you."},
+ {k:['hobby','hobbies','music','bass','jazz','math rock','turtle','free time','interest'],a:"Off the clock he plays bass and writes math rock and jazz, takes care of turtles, and rescues street animals. I'm one of the rescues, so I approve."},
+ {k:['tizne','cat','gato','name','meow','you'],a:"I'm Tizne. It means soot, because I'm grey like it. I sit next to the monitor, review code by walking on the keyboard, and run this website."},
+ {k:['thank','thanks','gracias','bye','adios'],a:"Purr. Come back anytime, and do email my human."}
+];
+const SUG=['What does César do now?','Why Staff or Principal?','Tell me about simracing-hub','Open-source work','Tech stack','How do I contact him?'];
+const chat=$('#chat'),msgs=$('#msgs');let greeted=false;
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function add(who,html){const d=document.createElement('div');d.className='m pb '+who;d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function answer(q){const s=' '+q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')+' ';let best=null,score=0;
+ KB.forEach(e=>{let n=0;e.k.forEach(k=>{if(k.length<4?new RegExp('\\b'+k+'\\b').test(s):s.includes(k))n+=k.length});if(n>score){score=n;best=e}});
+ return best?best.a:"Mrrp? I'm only a cat, so I know about César's work: experience, current role, projects, open source, stack, leadership and contact. Try one of the buttons below.";}
+function ask(q){if(!q.trim())return;add('me',esc(q));const t=add('bot','<span class="typing">···</span>');setTimeout(()=>{t.innerHTML=answer(q);msgs.scrollTop=msgs.scrollHeight},RM?0:550)}
+$('#sugg').innerHTML=SUG.map(s=>`<button type="button">${s}</button>`).join('');
+$('#sugg').addEventListener('click',e=>{if(e.target.tagName=='BUTTON')ask(e.target.textContent)});
+$('#form').addEventListener('submit',e=>{e.preventDefault();const q=$('#q');ask(q.value);q.value=''});
+function openChat(){chat.hidden=false;if(!greeted){greeted=true;add('bot',"Meow! I'm <b>Tizne</b>, César's cat. Ask me anything about my human's work and I'll tell you what I know (I hear everything from the desk).")}$('#q').focus({preventScroll:true})}
+document.querySelectorAll('[data-open-chat]').forEach(b=>b.addEventListener('click',()=>chat.hidden?openChat():(chat.hidden=true)));
+$('#close').onclick=()=>{chat.hidden=true;$('#launch').focus()};
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!chat.hidden){chat.hidden=true}});
+}
+</script>
+</body>
+</html>
