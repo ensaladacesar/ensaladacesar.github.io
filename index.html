@@ -88,6 +88,10 @@ a{color:inherit}
 .st.m{background:#7b3fe4}.st.o{background:#0a8a4a}
 .log .t{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
 .log .n{color:var(--soft);font-size:14px;white-space:nowrap}
+.log .t small{display:block;color:var(--soft);font-size:13px}
+.live{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:8px}
+.live i{width:8px;height:8px;background:var(--soft);display:inline-block}
+.live.on i{background:#0a8a4a}
 .tally{display:flex;gap:28px;margin:18px 0}
 .tally b{display:block;font:700 52px/1 "Pixelify Sans",sans-serif}
 /* abilities */
@@ -197,8 +201,9 @@ a{color:inherit}
   <div class="wrap quest">
     <div>
       <h2>Open-source quest log</h2>
-      <p class="lede">Contributions to <a href="https://github.com/abhigyanpatwari/GitNexus">GitNexus</a>, an open-source code-intelligence engine that indexes repositories into a knowledge graph AI agents can query.</p>
-      <div class="tally"><div><b style="color:#7b3fe4">3</b>merged</div><div><b style="color:#0a8a4a">3</b>in review</div></div>
+      <p class="lede">Pull requests to public open-source projects, mostly <a href="https://github.com/abhigyanpatwari/GitNexus">GitNexus</a>, an open-source code-intelligence engine that indexes repositories into a knowledge graph AI agents can query.</p>
+      <div class="tally"><div><b style="color:#7b3fe4" id="nm">5</b>merged</div><div><b style="color:#0a8a4a" id="no">1</b>in review</div><div><b id="nr">1</b><span id="nrl">project</span></div></div>
+      <p class="live" id="live"><i></i><span>Saved list from Dec 2026</span></p>
       <p>Resolver correctness, portable indexes, taint-analysis hardening, CI and docs: the unglamorous work that keeps a fast-moving project healthy.</p>
       <a class="btn pb" href="https://github.com/ensaladacesar">More on GitHub</a>
     </div>
@@ -264,13 +269,14 @@ const career=[
  {y:'2024–26',co:'Fender',ro:'Senior software engineer',b:['Migrated a legacy PHP admin platform to Angular with Nx','Refactored the TypeScript Lambda API and the Fender.com cart state','Built Claude skills for automated code review and scaffolding']},
  {y:'2026–now',co:'WME',ro:'Software engineer',b:['Platform and build infrastructure for an internal agency platform','Service scaffolding, container builds, CI/CD and gRPC health checks','Search indexing pipelines'],now:1}
 ];
-const prs=[
- {s:'m',n:4383,t:'fix(resolution): mark interface-dispatch self-loops'},
- {s:'m',n:4193,t:'ci: pin macOS runners to macos-26'},
- {s:'m',n:4253,t:'docs(skills): prefer .agents over .claude in README guidance'},
- {s:'o',n:4375,t:'feat(cli): add export-index and import-index for portable indexes'},
- {s:'o',n:4424,t:'fix(taint): harden barrier follow-ups from review'},
- {s:'o',n:4189,t:'docs(skills): document MCP resources, provenance and CLI side effects'}
+const GH_USER='ensaladacesar';
+const FALLBACK=[
+ {r:'abhigyanpatwari/GitNexus',n:4424,m:'2026-12-10',t:'fix(taint): harden barrier follow-ups from review'},
+ {r:'abhigyanpatwari/GitNexus',n:4189,m:'2026-12-04',t:'docs(skills): document MCP resources, provenance, and CLI side effects'},
+ {r:'abhigyanpatwari/GitNexus',n:4193,m:'2026-12-04',t:'ci: pin macOS runners to macos-26'},
+ {r:'abhigyanpatwari/GitNexus',n:4383,m:'2026-12-03',t:'fix(resolution): mark interface-dispatch self-loops'},
+ {r:'abhigyanpatwari/GitNexus',n:4253,m:'2026-11-30',t:'docs(skills): prefer .agents over .claude in README guidance'},
+ {r:'abhigyanpatwari/GitNexus',n:4375,m:null,t:'feat(cli): add export-index and import-index for portable indexes'}
 ];
 const abil=[
  {h:'Build from zero',p:'Co-founded Hexbird; first technology hire at EasyPorts, where I set the architecture, tooling and hiring bar.',i:'star'},
@@ -284,7 +290,30 @@ const inv=[['TS','TypeScript'],['Node','Node.js'],['NG','Angular'],['React','Nex
 
 /* ---------- render lists ---------- */
 $('#levels').innerHTML=career.map(c=>`<article class="lvl${c.now?' now':''}"><div class="card pb"><div class="yr">${c.y}${c.now?'<span class="flag">You are here</span>':''}</div><div class="co">${c.co}</div><div class="ro">${c.ro}</div><ul>${c.b.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="plat"></div></article>`).join('');
-$('#log').innerHTML=prs.map(p=>`<li><a class="pb" href="https://github.com/abhigyanpatwari/GitNexus/pull/${p.n}"><span class="st ${p.s}">${p.s=='m'?'Merged':'In review'}</span><span class="t">${p.t}</span><span class="n">#${p.n}</span></a></li>`).join('');
+const escT=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let OSS={m:5,o:1,r:1};
+function renderPRs(list,liveAt){
+ list=list.slice().sort((a,b)=>(!a.m)-(!b.m)||String(b.m).localeCompare(String(a.m))||b.n-a.n);
+ const repos=[...new Set(list.map(p=>p.r))],multi=repos.length>1;
+ OSS={m:list.filter(p=>p.m).length,o:list.filter(p=>!p.m).length,r:repos.length};
+ $('#nm').textContent=OSS.m;$('#no').textContent=OSS.o;$('#nr').textContent=OSS.r;$('#nrl').textContent=OSS.r==1?'project':'projects';
+ $('#log').innerHTML=list.slice(0,8).map(p=>`<li><a class="pb" href="https://github.com/${escT(p.r)}/pull/${Number(p.n)}"><span class="st ${p.m?'m':'o'}">${p.m?'Merged':'In review'}</span><span class="t">${escT(p.t)}${multi?`<small>${escT(p.r)}</small>`:''}</span><span class="n">#${Number(p.n)}</span></a></li>`).join('');
+ const lv=$('#live');if(liveAt){lv.classList.add('on');lv.lastElementChild.textContent='Live from GitHub, updated '+new Date(liveAt).toLocaleDateString('en-US',{month:'short',day:'numeric'})}
+}
+renderPRs(FALLBACK,0);
+async function loadPRs(){
+ const KEY='oss-prs-v1',TTL=36e5;
+ try{const c=JSON.parse(localStorage.getItem(KEY));if(c&&Date.now()-c.at<TTL&&c.list.length){renderPRs(c.list,c.at);return}}catch(e){}
+ try{
+  const q=encodeURIComponent(`author:${GH_USER} type:pr is:public -user:${GH_USER}`);
+  const r=await fetch(`https://api.github.com/search/issues?q=${q}&sort=updated&per_page=50`,{headers:{Accept:'application/vnd.github+json'}});
+  if(!r.ok)throw 0;const d=await r.json();
+  const list=(d.items||[]).filter(i=>i.pull_request&&(i.state=='open'||i.pull_request.merged_at)).map(i=>({r:i.repository_url.split('/repos/')[1],n:i.number,m:i.pull_request.merged_at?i.pull_request.merged_at.slice(0,10):null,t:i.title.replace(/\s*\(#\d+\)\s*$/,'')}));
+  if(!list.length)return;
+  renderPRs(list,Date.now());try{localStorage.setItem(KEY,JSON.stringify({at:Date.now(),list}))}catch(e){}
+ }catch(e){}
+}
+loadPRs();
 $('#abil').innerHTML=abil.map(a=>`<li><canvas width="12" height="12" data-i="${a.i}"></canvas><div><h3>${a.h}</h3><p>${a.p}</p></div></li>`).join('');
 $('#inv').insertAdjacentHTML('beforeend',inv.map(x=>`<div class="pb">${x[0]}<small>${x[1]}</small></div>`).join(''));
 const lv=$('#levels');
@@ -406,7 +435,7 @@ const KB=[
  {k:['stack','tech','skill','language','typescript','node','angular','react','next','tecnologia'],a:"His main stack: TypeScript and Node.js on the back end, Angular, React and Next.js on the front, PostgreSQL and MongoDB, GraphQL and REST. He likes Nx monorepos and testing with Jest."},
  {k:['aws','azure','cloud','terraform','docker','kubernetes','k8s','infra','devops','ci'],a:"Cloud and infra: AWS (Lambda, AppSync, DynamoDB, Cognito, IAM) and Azure (Cosmos DB, container registries), Terraform for infrastructure as code, Docker and Kubernetes, CI/CD on GitHub Actions and Jenkins."},
  {k:['sim','racing','simracing','telemetry','dashboard','forza','f1','wrc'],a:"simracing-hub is his open-source sim racing telemetry dashboard: games send UDP, a Node ingest service parses Forza, EA WRC and F1 packets into TimescaleDB, and an Angular dashboard shows it live over WebSockets. It's an Nx monorepo that runs on his home server. Public repo coming soon."},
- {k:['open source','opensource','oss','gitnexus','github','contribution','pr','pull'],a:"He contributes to GitNexus, an open-source code-intelligence engine. Three PRs are merged (resolver self-loops, CI runners, docs) and three are in review, including portable export and import of indexes. The list is in the quest log above."},
+ {k:['open source','opensource','oss','gitnexus','github','contribution','pr','pull'],a:'OSS'},
  {k:['ai','claude','llm','agent','cursor','ia'],a:"He uses AI as a power tool, not a crutch: custom Claude skills for code review and scaffolding at Fender, and agent-facing docs in open source. I'm keyword-powered myself. Very traditional cat."},
  {k:['where','location','remote','timezone','time zone','mexico','puebla','relocat','ubicacion'],a:"He works remotely from Puebla, Mexico, on Central time, which overlaps nicely with US teams. He's been fully remote his whole career."},
  {k:['english','spanish','idioma','speak'],a:"He's a native Spanish speaker and fluent in English. I speak fluent meow."},
@@ -421,6 +450,7 @@ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&q
 function add(who,html){const d=document.createElement('div');d.className='m pb '+who;d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
 function answer(q){const s=' '+q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')+' ';let best=null,score=0;
  KB.forEach(e=>{let n=0;e.k.forEach(k=>{if(k.length<4?new RegExp('\\b'+k+'\\b').test(s):s.includes(k))n+=k.length});if(n>score){score=n;best=e}});
+ if(best&&best.a=='OSS')return `He contributes to open source, mostly GitNexus, an open-source code-intelligence engine. Right now he has ${OSS.m} merged pull request${OSS.m==1?'':'s'} and ${OSS.o} in review${OSS.r>1?` across ${OSS.r} projects`:''}. The live list is in the quest log above.`;
  return best?best.a:"Mrrp? I'm only a cat, so I know about César's work: experience, current role, projects, open source, stack, leadership and contact. Try one of the buttons below.";}
 function ask(q){if(!q.trim())return;add('me',esc(q));const t=add('bot','<span class="typing">···</span>');setTimeout(()=>{t.innerHTML=answer(q);msgs.scrollTop=msgs.scrollHeight},RM?0:550)}
 $('#sugg').innerHTML=SUG.map(s=>`<button type="button">${s}</button>`).join('');
